@@ -267,6 +267,11 @@
   background: var(--tm-bg);
   overflow: hidden;
   user-select: none;
+  /* A vertical swipe scrolls the page; a horizontal one turns the map. */
+  touch-action: pan-y;
+}
+
+.eu-tm--fs .eu-tm-stage {
   touch-action: none;
 }
 
@@ -465,12 +470,12 @@
   letter-spacing: 0.08em;
   padding: 2px 5px;
   background: var(--tm-red);
-  color: #060405;
+  color: #fff;
 }
-.eu-tm-callout[data-tone="blue"] .eu-tm-callout-tag { background: var(--tm-blue); }
-.eu-tm-callout[data-tone="yellow"] .eu-tm-callout-tag { background: var(--tm-yellow); }
-.eu-tm-callout[data-tone="amber"] .eu-tm-callout-tag { background: var(--tm-accent); }
-.eu-tm-callout[data-tone="mint"] .eu-tm-callout-tag { background: var(--tm-mint); }
+.eu-tm-callout[data-tone="blue"] .eu-tm-callout-tag { background: var(--tm-blue); color: #060405; }
+.eu-tm-callout[data-tone="yellow"] .eu-tm-callout-tag { background: var(--tm-yellow); color: #060405; }
+.eu-tm-callout[data-tone="amber"] .eu-tm-callout-tag { background: var(--tm-accent); color: #060405; }
+.eu-tm-callout[data-tone="mint"] .eu-tm-callout-tag { background: var(--tm-mint); color: #060405; }
 
 .eu-tm-callout-meta {
   font: 400 10px/1.35 var(--eva-mono), monospace;
