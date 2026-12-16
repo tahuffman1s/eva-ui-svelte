@@ -86,6 +86,8 @@ Colours and type are CSS variables on `.eu-shell`. Override them to make your ow
 }
 ```
 
+The library's reset sits in `@layer base`, so Tailwind 4 utilities work on your own elements inside the shell.
+
 ## Components
 
 | Group           |                                                                                                                                    |
