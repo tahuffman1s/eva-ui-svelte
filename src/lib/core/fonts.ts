@@ -1,0 +1,12 @@
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/shippori-mincho-b1/800.css';
+import '@fontsource/league-gothic/400.css';
+import '@fontsource/share-tech-mono/400.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/courier-prime/700.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/geist-mono/wght.css';
+import './fonts.css';

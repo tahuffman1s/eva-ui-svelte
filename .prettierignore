@@ -1,0 +1,8 @@
+vendor
+dist
+build
+.svelte-kit
+pnpm-lock.yaml
+src/lib/styles
+src/lib/core/sfx.ts
+src/lib/core/post-sync.ts

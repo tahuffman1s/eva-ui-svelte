@@ -1,0 +1,40 @@
+/* The upstream styles assume a CSS reset. Zero specificity, so any app style wins. */
+:where(.eva-root, .eva-root *, .eva-root *::before, .eva-root *::after) {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	border: 0 solid;
+}
+
+:where(.eva-root) :where(button, input, select, textarea) {
+	font: inherit;
+	letter-spacing: inherit;
+	color: inherit;
+	background: transparent;
+	border-radius: 0;
+}
+
+:where(.eva-root) :where(h1, h2, h3, h4, h5, h6) {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+:where(.eva-root) :where(a) {
+	color: inherit;
+	text-decoration: inherit;
+}
+
+:where(.eva-root) :where(ul, ol) {
+	list-style: none;
+}
+
+:where(.eva-root) :where(table) {
+	border-collapse: collapse;
+	border-color: inherit;
+	text-indent: 0;
+}
+
+:where(.eva-root) :where(svg, canvas, img) {
+	display: block;
+	vertical-align: middle;
+}

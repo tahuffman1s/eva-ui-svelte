@@ -1,0 +1,17 @@
+.eva-root {
+	--eva-mincho: 'Shippori Mincho B1', serif;
+	--eva-telop: 'Barlow Condensed', sans-serif;
+	--eva-display: 'League Gothic', sans-serif;
+	--eva-serif: 'Newsreader Variable', Georgia, serif;
+	--eva-mono: 'Share Tech Mono', monospace;
+	--eva-wide: 'Archivo Variable', sans-serif;
+	--eva-type: 'Courier Prime', monospace;
+	--eva-geist: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+	--eva-geist-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+/* An inline shell takes the height of its content instead of the viewport. */
+.eva-root[data-inline],
+.eva-root[data-inline] > .eu-shell {
+	min-height: 0;
+}

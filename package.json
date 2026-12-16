@@ -1,0 +1,110 @@
+{
+	"name": "eva-ui-svelte",
+	"version": "0.1.0",
+	"description": "Evangelion UI for Svelte 5: 42 accessible command-console components in three themes.",
+	"license": "MIT",
+	"author": "Travis Huffman",
+	"homepage": "https://tahuffman1s.github.io/eva-ui-svelte/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/tahuffman1s/eva-ui-svelte.git"
+	},
+	"bugs": "https://github.com/tahuffman1s/eva-ui-svelte/issues",
+	"keywords": [
+		"svelte",
+		"svelte5",
+		"components",
+		"ui",
+		"evangelion",
+		"design-system"
+	],
+	"type": "module",
+	"files": [
+		"dist",
+		"!dist/**/*.test.*",
+		"LICENSE"
+	],
+	"sideEffects": [
+		"**/*.css",
+		"**/fonts.js"
+	],
+	"svelte": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js"
+		},
+		"./sfx": {
+			"types": "./dist/core/sfx.d.ts",
+			"default": "./dist/core/sfx.js"
+		},
+		"./*": {
+			"types": "./dist/components/*/index.d.ts",
+			"svelte": "./dist/components/*/index.js"
+		}
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"package": "svelte-kit sync && svelte-package && publint",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && prettier --check .",
+		"format": "prettier --write .",
+		"test": "vitest run",
+		"e2e": "playwright test",
+		"upstream": "node scripts/fetch-upstream.ts"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@playwright/test": "^1.66.0",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.5.3",
+		"@sveltejs/package": "^3.0.3",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.12",
+		"@types/three": "^0.187.0",
+		"@xyflow/svelte": "^2.1.0",
+		"prettier": "^3.10.3",
+		"prettier-plugin-svelte": "^4.2.0",
+		"publint": "^0.3.25",
+		"svelte": "^5.61.1",
+		"svelte-check": "^4.8.1",
+		"three": "^0.187.0",
+		"typescript": "~6.0.3",
+		"vgpu": "0.6.0",
+		"vite": "^8.4.4",
+		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"@fontsource-variable/archivo": "^5.3.1",
+		"@fontsource-variable/geist": "^5.3.1",
+		"@fontsource-variable/geist-mono": "^5.3.1",
+		"@fontsource-variable/newsreader": "^5.3.1",
+		"@fontsource/barlow-condensed": "^5.3.1",
+		"@fontsource/courier-prime": "^5.3.1",
+		"@fontsource/league-gothic": "^5.3.1",
+		"@fontsource/share-tech-mono": "^5.3.1",
+		"@fontsource/shippori-mincho-b1": "^5.3.1",
+		"@internationalized/date": "^3.12.4",
+		"bits-ui": "^2.24.1"
+	},
+	"peerDependencies": {
+		"svelte": "^5.46.0",
+		"three": "^0.187.0",
+		"@xyflow/svelte": "^2.0.0",
+		"vgpu": "0.6.0"
+	},
+	"peerDependenciesMeta": {
+		"three": {
+			"optional": true
+		},
+		"@xyflow/svelte": {
+			"optional": true
+		},
+		"vgpu": {
+			"optional": true
+		}
+	}
+}

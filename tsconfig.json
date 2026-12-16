@@ -1,0 +1,12 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		"paths": {
+			"eva-ui-svelte": ["./src/lib/index.ts"],
+			"eva-ui-svelte/sfx": ["./src/lib/core/sfx.ts"],
+			"eva-ui-svelte/*": ["./src/lib/components/*/index.ts"]
+		}
+	},
+	"include": ["src", "scripts", "vite.config.ts", "playwright.config.ts", "e2e"]
+}
