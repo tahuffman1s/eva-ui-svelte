@@ -20,7 +20,7 @@
 	};
 </script>
 
-<article
+<div
 	{...rest}
 	class={['eu-chamber-card', className]}
 	data-vote={vote}
@@ -41,4 +41,4 @@
 	<div class="eu-chamber-code">{code}</div>
 	<div class="eu-chamber-name">{name}</div>
 	<div class="eu-chamber-verdict">{verdict ?? vote.toUpperCase()}</div>
-</article>
+</div>

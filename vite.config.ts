@@ -21,5 +21,5 @@ export default defineConfig({
 		]
 	},
 	server: { watch: { ignored: ['**/build/**', '**/dist/**', '**/vendor/**'] } },
-	test: { include: ['src/**/*.test.ts'] }
+	test: { include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'] }
 });

@@ -26,7 +26,8 @@
 	],
 	"sideEffects": [
 		"**/*.css",
-		"**/fonts.js"
+		"**/fonts.js",
+		"**/fonts.ts"
 	],
 	"svelte": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -54,6 +55,7 @@
 		"format": "prettier --write .",
 		"test": "vitest run",
 		"e2e": "playwright test",
+		"readme-images": "node scripts/readme-images.ts",
 		"upstream": "node scripts/fetch-upstream.ts"
 	},
 	"devDependencies": {
@@ -69,6 +71,7 @@
 		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.2.0",
 		"publint": "^0.3.25",
+		"shiki": "^4.6.1",
 		"svelte": "^5.61.1",
 		"svelte-check": "^4.8.1",
 		"three": "^0.187.0",
@@ -91,9 +94,9 @@
 		"bits-ui": "^2.24.1"
 	},
 	"peerDependencies": {
+		"@xyflow/svelte": "^2.1.0",
 		"svelte": "^5.46.0",
 		"three": "^0.187.0",
-		"@xyflow/svelte": "^2.0.0",
 		"vgpu": "0.6.0"
 	},
 	"peerDependenciesMeta": {
@@ -106,5 +109,6 @@
 		"vgpu": {
 			"optional": true
 		}
-	}
+	},
+	"packageManager": "pnpm@12.29.0"
 }

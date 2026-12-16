@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Source of static/social.png. Open at 1200x630 and screenshot. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Social card</title>
+		<link rel="stylesheet" href="../../node_modules/@fontsource/shippori-mincho-b1/800.css" />
+		<link rel="stylesheet" href="../../node_modules/@fontsource/barlow-condensed/700.css" />
+		<link rel="stylesheet" href="../../node_modules/@fontsource-variable/newsreader/wght.css" />
+		<style>
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				position: relative;
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				background: #000;
+				color: #f4e8dc;
+			}
+			svg {
+				position: absolute;
+				inset: 0 0 0 auto;
+				width: 620px;
+				height: 630px;
+			}
+			.kanji {
+				position: absolute;
+				font:
+					800 222px/1 'Shippori Mincho B1',
+					serif;
+				white-space: nowrap;
+				transform: scaleX(0.78);
+				transform-origin: left;
+			}
+			h1 {
+				position: absolute;
+				left: 48px;
+				bottom: 74px;
+				font:
+					800 66px/0.92 'Newsreader Variable',
+					serif;
+				transform: scaleX(0.84);
+				transform-origin: left;
+			}
+			p {
+				position: absolute;
+				right: 0;
+				bottom: 22px;
+				padding: 10px 24px 10px 20px;
+				background: #f08724;
+				color: #060405;
+				font:
+					700 27px/1 'Barlow Condensed',
+					sans-serif;
+				letter-spacing: 0.06em;
+			}
+			.hazard {
+				position: absolute;
+				inset: auto 0 0;
+				height: 22px;
+				background: repeating-linear-gradient(-45deg, #f08724 0 20px, #060405 20px 40px);
+			}
+		</style>
+	</head>
+	<body>
+		<svg viewBox="0 0 620 630" fill="none" stroke-width="2"></svg>
+		<div class="kanji" lang="ja" style="left: 40px; top: 14px">部品、</div>
+		<div class="kanji" lang="ja" style="left: 232px; top: 226px">起動</div>
+		<h1>Evangelion UI for Svelte 5</h1>
+		<p>CONTROLS / GAUGES / CHARTS / ALARMS / MAPS</p>
+		<div class="hazard"></div>
+		<script>
+			const R = 30;
+			const W = R * Math.sqrt(3);
+			const svg = document.querySelector('svg');
+			for (let row = 0; row < 16; row++)
+				for (let col = 0; col < 14; col++) {
+					const x = col * W + (row % 2 ? W / 2 : 0);
+					const y = row * R * 1.5;
+					const reach = Math.hypot(x - 400, y - 250) + 40 * Math.sin((row * 14 + col) * 2.4);
+					if (x < 70 + (row > 9 ? 170 : 5 * row)) continue;
+					const cell = document.createElementNS(svg.namespaceURI, 'path');
+					cell.setAttribute(
+						'd',
+						`M${x} ${y - R}l${W / 2} ${R / 2}v${R}l${-W / 2} ${R / 2}l${-W / 2} ${-R / 2}v${-R}z`
+					);
+					const heat = reach < 90 ? 3 : reach < 165 ? 2 : reach < 230 ? 1 : 0;
+					cell.setAttribute('fill', ['none', '#4a0700', '#e31c18', '#f08724'][heat]);
+					cell.setAttribute('stroke', heat > 1 ? '#000' : 'rgba(240,135,36,.4)');
+					svg.append(cell);
+				}
+		</script>
+	</body>
+</html>

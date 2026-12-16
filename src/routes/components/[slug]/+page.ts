@@ -1,10 +1,8 @@
-import { error } from '@sveltejs/kit';
-import { loadExamples, pages } from '../../../docs/index.js';
+import { loadDemo } from '../../../site/demos.js';
 
-export const entries = () => pages.map(({ slug }) => ({ slug }));
-
-export async function load({ params }) {
-	const page = pages.find((p) => p.slug === params.slug);
-	if (!page) error(404, 'No such component');
-	return { ...page, examples: await loadExamples(page.slug, page.doc) };
+export async function load({ data }) {
+	return {
+		...data,
+		demos: await Promise.all(data.doc.examples.map(({ file }) => loadDemo(data.slug, file)))
+	};
 }

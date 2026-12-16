@@ -1,0 +1,424 @@
+/* Home and error pages. */
+
+.site-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+	min-height: calc(100dvh - var(--site-top) - 14px);
+}
+.site-hero-card {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 26px 34px 34px;
+	background: #000;
+	overflow: clip;
+}
+.site-hero-index {
+	color: var(--eu-ink);
+	font:
+		700 27px/1 var(--eva-serif),
+		serif;
+	transform: scaleX(0.84);
+	transform-origin: left;
+}
+/* An episode card: two lines of squeezed Mincho, the second hard right. */
+.site-hero-kanji {
+	--size: min(15vw, 21.5dvh);
+	flex: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: center;
+	color: var(--eu-ink);
+	font:
+		800 var(--size) / 0.98 var(--eva-mincho),
+		serif;
+	white-space: nowrap;
+}
+.site-hero-kanji span {
+	transform: scaleX(0.8);
+	transform-origin: left;
+}
+.site-hero-kanji span + span {
+	justify-self: end;
+	font-size: 1.16em;
+	transform-origin: right;
+}
+.site-hero h1 {
+	color: var(--eu-ink);
+	font: var(--site-title);
+	font-size: clamp(40px, 4vw, 76px);
+	transform: var(--site-title-fit);
+	transform-origin: left;
+	white-space: nowrap;
+}
+.site[data-fui] .site-hero h1 {
+	font-size: clamp(30px, 3.05vw, 60px);
+}
+.site-hero-lead {
+	color: var(--eu-ink);
+	font: var(--site-prose);
+	font-size: 22px;
+	line-height: 1.3;
+}
+.site[data-fui] .site-hero-lead {
+	font-size: 17px;
+}
+.site-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.site-hero-field {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: 420px;
+	border-left: var(--site-rule);
+	background: var(--eu-bg);
+	overflow: hidden;
+}
+.site-hero-field > .eu-atf {
+	flex: 1;
+	border: 0;
+	box-shadow: none;
+}
+.site-hero-field .eu-atf-stage {
+	aspect-ratio: auto;
+}
+.site-hero-switch {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 16px;
+	border-top: var(--site-rule);
+}
+.site-hero-switch .site-jp {
+	color: var(--eu-accent);
+	font-size: 22px;
+}
+.site-hexgrid {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	stroke: var(--eu-border-soft);
+	stroke-width: 1.5;
+}
+.site-hexgrid [data-heat='1'] {
+	fill: color-mix(in srgb, var(--eu-accent) 14%, transparent);
+	stroke: var(--eu-border);
+}
+.site-hexgrid [data-heat='2'] {
+	fill: color-mix(in srgb, var(--eu-accent) 42%, transparent);
+	stroke: var(--eu-bg);
+}
+.site-hexgrid [data-heat='3'] {
+	fill: var(--eu-accent);
+	stroke: var(--eu-bg);
+}
+
+.site-bank {
+	display: grid;
+	grid-template-columns: 210px minmax(0, 1fr);
+	border-bottom: var(--site-rule);
+}
+.site-bank > header {
+	position: sticky;
+	top: var(--site-top);
+	align-self: start;
+	display: grid;
+	gap: 8px;
+	padding: 28px 20px;
+}
+.site-bank-jp {
+	color: var(--eu-ink);
+	font-size: 78px;
+	line-height: 1;
+	transform: scaleX(0.8);
+	transform-origin: left;
+}
+.site-bank h2 {
+	color: var(--eu-accent);
+	font: var(--site-heading);
+	text-transform: uppercase;
+}
+.site-bank-count {
+	color: var(--eu-muted);
+	font: var(--site-small);
+}
+/* Cells grow to fill each row, so any number of components leaves no hole. */
+.site-bank-cells {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1px;
+	border-left: var(--site-rule);
+	background: var(--eu-border-soft);
+}
+.site-cell {
+	flex: 1 1 340px;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background: var(--eu-bg);
+}
+.site-cell:is([data-group='Charts'], [data-group='Alarms'], [data-group='Instruments']) {
+	flex-basis: 480px;
+}
+.site-cell:is([data-group='Maps'], [data-group='Blocks'], [data-group='Effects']) {
+	flex-basis: 100%;
+}
+.site-cell h3 a {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 42px;
+	padding: 0 16px;
+	border-bottom: var(--site-line);
+	color: var(--eu-ink);
+	font: var(--site-label);
+	font-size: 18px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.site[data-fui] .site-cell h3 a {
+	font-size: 13px;
+}
+.site-cell h3 i {
+	color: var(--eu-accent);
+	font: var(--site-small);
+}
+.site-cell h3 .site-jp {
+	margin-left: auto;
+	color: var(--eu-accent);
+	font-size: 16px;
+}
+.site-cell-live {
+	flex: 1;
+	min-height: 260px;
+	padding: 28px 22px;
+}
+@media (hover: hover) and (pointer: fine) {
+	.site-cell h3 a:hover,
+	.site-cell h3 a:hover * {
+		background: var(--eu-accent);
+		color: var(--eu-accent-ink);
+	}
+}
+
+.site-lost {
+	--eu-accent: var(--eu-alert);
+	display: grid;
+	gap: 24px;
+	max-width: 1000px;
+	margin: 40px auto 0;
+	padding: 0 0 32px;
+	border: 2px solid var(--eu-alert);
+	background: #000;
+}
+.site-lost > :not(.site-hazard) {
+	margin-inline: 28px;
+}
+.site-lost-jp {
+	color: var(--eu-alert);
+	font-size: clamp(64px, 14vw, 210px);
+	line-height: 1;
+	transform: scaleX(0.8);
+	transform-origin: left;
+}
+.site-lost h1 {
+	font: var(--site-title);
+	font-size: clamp(38px, 6vw, 72px);
+}
+.site-lost p {
+	font: var(--site-prose);
+	font-size: 22px;
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	/* Title cards cut in, one line per beat. Only decorative kanji wait. */
+	.site-hero-kanji span + span {
+		animation: site-cut var(--eu-beat) steps(1, end);
+	}
+	.site-beat span {
+		animation: site-beat calc(var(--eu-beat) * 4) steps(1, end) infinite;
+	}
+	.site-beat span:nth-child(2) {
+		animation-delay: var(--eu-beat);
+	}
+	.site-beat span:nth-child(3) {
+		animation-delay: calc(var(--eu-beat) * 2);
+	}
+	.site-beat span:nth-child(4) {
+		animation-delay: calc(var(--eu-beat) * 3);
+	}
+}
+@keyframes site-cut {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes site-beat {
+	0% {
+		background: var(--eu-accent);
+		color: var(--eu-accent-ink);
+	}
+	25% {
+		background: none;
+		color: var(--eu-accent);
+	}
+}
+
+/* ---------- narrow ---------- */
+@media (max-width: 1280px) {
+	.site-article-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.site-toc {
+		display: none;
+	}
+}
+@media (max-width: 1000px) {
+	.site-frame {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.site-side,
+	.site-top-controls {
+		display: none;
+	}
+	.site:not(:has(.site-frame[data-wide])) .site-top-menu {
+		display: inline-flex;
+	}
+	.site-hero,
+	.site-bank {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.site-hero-kanji {
+		--size: 25vw;
+	}
+	.site-hero h1 {
+		white-space: normal;
+	}
+	.site-hero-field {
+		min-height: 540px;
+		border-top: var(--site-rule);
+		border-left: 0;
+	}
+	.site-bank > header {
+		position: static;
+		grid-template-columns: auto 1fr auto;
+		align-items: end;
+		padding: 22px 20px 16px;
+		border-bottom: var(--site-line);
+	}
+	.site-bank-jp {
+		font-size: 52px;
+	}
+	.site-bank-cells {
+		border-left: 0;
+	}
+	.site-register li a {
+		grid-template-columns: 26px minmax(0, 1fr) auto;
+	}
+	.site-register-text {
+		grid-column: 2 / -1;
+	}
+}
+@media (max-width: 640px) {
+	.site-top {
+		gap: 8px;
+		padding: 0 12px;
+	}
+	.site-key {
+		padding: 0 9px;
+	}
+	.site[data-fui] .site-brand {
+		gap: 6px;
+		font-size: 17px;
+	}
+	.site-top-search kbd {
+		display: none;
+	}
+	.site-article {
+		padding: 20px 16px 0;
+	}
+	.site-card {
+		min-height: 250px;
+		padding: 16px;
+	}
+	.site-card-jp {
+		font-size: 25vw;
+	}
+	.site-card-no {
+		top: 14px;
+		right: 16px;
+		bottom: auto;
+		font-size: 64px;
+		-webkit-text-stroke-width: 1px;
+	}
+	.site[data-fui] .site-card-no {
+		font-size: 48px;
+	}
+	.site-lead {
+		font-size: 21px;
+	}
+	.site-hero-card {
+		padding: 20px 16px 28px;
+	}
+	.site-cell,
+	.site-cell[data-slug] {
+		flex-basis: 100%;
+	}
+	.site-stage-live {
+		padding: 28px 14px;
+	}
+	.site-cell-live {
+		padding: 24px 14px;
+	}
+	.site-section > h2 .site-jp {
+		font-size: 20px;
+	}
+	.site-foot-row {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 24px 16px;
+	}
+	.site-foot-end {
+		transform-origin: left;
+	}
+	.site-pager strong {
+		font-size: 20px;
+	}
+	.site-defs > div {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 6px;
+	}
+	.site-defs .site-key {
+		width: auto;
+	}
+	/* The table becomes one block per prop. */
+	.site-api thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+	.site-api :is(tbody, tr) {
+		display: block;
+	}
+	.site-api tr {
+		padding: 12px 0;
+		border-top: var(--site-line);
+	}
+	.site-api tbody :is(th, td) {
+		display: block;
+		width: auto;
+		padding: 2px 0;
+		border: 0;
+	}
+	.site-api-default[data-none],
+	.site-pager .site-jp {
+		display: none !important;
+	}
+	.site-api-default::before {
+		content: 'default ';
+	}
+}
