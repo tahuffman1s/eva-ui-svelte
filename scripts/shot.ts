@@ -1,6 +1,6 @@
 /**
  * Screenshots component pages from a running dev server, for visual checks.
- * Run: node scripts/shot.ts <outDir> <theme> <slug>... (PORT defaults to 5173)
+ * Run: node scripts/shot.ts <outDir> <theme> <slug>... (PORT defaults to 5174)
  */
 import { chromium } from '@playwright/test';
 
@@ -13,7 +13,7 @@ page.on('console', (message) => {
 });
 for (const slug of slugs) {
 	await page.goto(
-		`http://localhost:${process.env.PORT ?? 5173}/components/${slug}/?theme=${theme}`,
+		`http://localhost:${process.env.PORT ?? 5174}/stage/${slug}/?theme=${theme}`,
 		{ waitUntil: 'networkidle' }
 	);
 	await page.waitForTimeout(1500);
