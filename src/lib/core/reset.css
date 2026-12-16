@@ -1,4 +1,8 @@
 /* The upstream styles assume a CSS reset. Zero specificity, so any app style wins. */
+:where(body:has(.eva-root:not([data-inline]))) {
+	margin: 0;
+}
+
 :where(.eva-root, .eva-root *, .eva-root *::before, .eva-root *::after) {
 	box-sizing: border-box;
 	margin: 0;

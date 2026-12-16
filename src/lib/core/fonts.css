@@ -8,6 +8,9 @@
 	--eva-type: 'Courier Prime', monospace;
 	--eva-geist: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 	--eva-geist-mono: 'Geist Mono Variable', ui-monospace, monospace;
+	/* The topographic map reads these names. */
+	--font-geist-sans: var(--eva-geist);
+	--font-geist-mono: var(--eva-geist-mono);
 }
 
 /* An inline shell takes the height of its content instead of the viewport. */
